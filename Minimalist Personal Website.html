@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Rivera — Software Engineer &amp; Designer</title>
-    <meta name="description" content="Personal website of Alex Rivera, a software engineer building simple, thoughtful tools for the web.">
+    <title>Étienne Künzel — Computer Science Researcher &amp; M.Sc. Graduate</title>
+    <meta name="description" content="Personal website of Étienne Künzel, Computer Science Researcher and M.Sc. Graduate from Goethe University Frankfurt am Main focusing on Continual Learning, Reinforcement Learning, and Machine Learning.">
     
     <!-- Optional: Load Inter font from Google Fonts for a crisp modern look, with system font fallbacks -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -333,10 +333,61 @@
             color: var(--text-secondary);
         }
 
+        .entry-detail {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+
+        .entry-meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            margin-top: 0.25rem;
+        }
+
+        .inline-link {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-decoration-color: var(--border-color);
+            text-underline-offset: 4px;
+            font-weight: 500;
+        }
+
+        .inline-link:hover {
+            text-decoration-color: var(--text-primary);
+            opacity: 1;
+        }
+
         a.entry-title:hover {
             text-decoration: underline;
             text-underline-offset: 4px;
             opacity: 1;
+        }
+
+        /* Technologies Grid */
+        .tech-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tech-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 1rem;
+            align-items: baseline;
+            font-size: 0.95rem;
+        }
+
+        .tech-label {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+        }
+
+        .tech-items {
+            color: var(--text-primary);
         }
 
         /* ==========================================================================
@@ -396,6 +447,11 @@
                 gap: 0.2rem;
             }
 
+            .tech-row {
+                grid-template-columns: 1fr;
+                gap: 0.2rem;
+            }
+
             .project-item {
                 padding: 0.85rem;
                 margin: 0 -0.85rem;
@@ -412,12 +468,13 @@
     <div class="container">
         <!-- Header & Subtle Navigation -->
         <header>
-            <a href="#" class="site-title">Alex Rivera</a>
+            <a href="#" class="site-title">Étienne Künzel</a>
             <nav aria-label="Primary">
                 <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#publications">Publications</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#writing">Writing</a></li>
                 </ul>
                 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                     <!-- Moon Icon (Shown in Light Mode) -->
@@ -443,97 +500,141 @@
         <main>
             <!-- Hero / Intro Section -->
             <section class="hero" aria-label="Introduction">
-                <h1>I build simple, thoughtful tools for the web.</h1>
+                <h1>Computer Science Researcher &amp; M.Sc. Graduate.</h1>
                 <p>
-                    Software engineer focused on clean interfaces, fast performance, and open-source software. Currently based in Berlin, working on developer tools.
+                    Goethe University Frankfurt am Main. Focusing on Continual Learning, Reinforcement Learning, and Machine Learning.
                 </p>
             </section>
 
-            <!-- About Section -->
-            <section id="about" aria-labelledby="about-heading">
-                <h2 class="section-heading" id="about-heading">About</h2>
-                <div class="about-text">
-                    <p>
-                        Over the past six years, I’ve worked across the stack—mostly with TypeScript, Go, and modern web standards—helping teams ship reliable products without unnecessary complexity.
-                    </p>
-                    <p>
-                        When I’m not writing code, I enjoy reading about typography, tinkering with small CLI utilities, and exploring trails outside the city. Feel free to browse my <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> or reach out via email.
-                    </p>
-                </div>
-            </section>
-
-            <!-- Selected Projects Section -->
-            <section id="projects" aria-labelledby="projects-heading">
-                <h2 class="section-heading" id="projects-heading">Selected Projects</h2>
-                <div class="project-list">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
-                        <div class="project-header">
-                            <span class="project-title">Minimal Markdown</span>
-                            <span class="project-arrow" aria-hidden="true">↗</span>
-                        </div>
-                        <p class="project-desc">A distraction-free, local-first Markdown editor that runs entirely in the browser.</p>
-                        <span class="project-meta">TypeScript · HTML5 · 2026</span>
-                    </a>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
-                        <div class="project-header">
-                            <span class="project-title">TinyLog</span>
-                            <span class="project-arrow" aria-hidden="true">↗</span>
-                        </div>
-                        <p class="project-desc">Lightweight command-line journaling tool that stores entries as plain text files.</p>
-                        <span class="project-meta">Go · CLI · 2025</span>
-                    </a>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
-                        <div class="project-header">
-                            <span class="project-title">ColorScale</span>
-                            <span class="project-arrow" aria-hidden="true">↗</span>
-                        </div>
-                        <p class="project-desc">Generate accessible light and dark mode CSS color palettes from a single hex value.</p>
-                        <span class="project-meta">JavaScript · CSS · 2025</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- Writing / Experience Section -->
-            <section id="writing" aria-labelledby="writing-heading">
-                <h2 class="section-heading" id="writing-heading">Experience &amp; Notes</h2>
+            <!-- Education Section -->
+            <section id="education" aria-labelledby="education-heading">
+                <h2 class="section-heading" id="education-heading">Education</h2>
                 <div class="entry-list">
                     <div class="entry-item">
-                        <span class="entry-date">2024 — Now</span>
+                        <span class="entry-date">Apr 2024 — Jul 2026</span>
                         <div class="entry-content">
-                            <span class="entry-title">Senior Software Engineer</span>
-                            <span class="entry-subtitle">Acme Labs · Building web-based developer workflows.</span>
+                            <span class="entry-title">M.Sc. Computer Science</span>
+                            <span class="entry-subtitle">Goethe University Frankfurt am Main</span>
+                            <p class="entry-detail">Grade: 1.2 &middot; Thesis: Characterization of Activation Functions in Continual Learning (1.0)</p>
+                            <span class="entry-meta">Coursework: Machine Learning, Computer Vision, Continual Learning</span>
                         </div>
                     </div>
 
                     <div class="entry-item">
-                        <span class="entry-date">2022 — 2024</span>
+                        <span class="entry-date">Sept 2020 — Feb 2024</span>
                         <div class="entry-content">
-                            <span class="entry-title">Frontend Engineer</span>
-                            <span class="entry-subtitle">Studio North · Design systems and performance optimization.</span>
+                            <span class="entry-title">B.Sc. Computer Science</span>
+                            <span class="entry-subtitle">Goethe University Frankfurt am Main</span>
+                            <p class="entry-detail">Grade: 2.5 &middot; Thesis: Non-Stationarity in the Train-Scheduling-Problem (1.0)</p>
+                            <span class="entry-meta">Coursework: Programming, Artificial Intelligence, Systems Engineering</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" aria-labelledby="experience-heading">
+                <h2 class="section-heading" id="experience-heading">Experience</h2>
+                <div class="entry-list">
+                    <div class="entry-item">
+                        <span class="entry-date">Sept 2025 — Present</span>
+                        <div class="entry-content">
+                            <span class="entry-title">CS Mentor</span>
+                            <span class="entry-subtitle">Goethe University, Frankfurt am Main, Germany</span>
+                            <p class="entry-detail">Mentored Master students in Systems Engineering and Machine Learning courses.</p>
+                            <p class="entry-detail">Helped Master students implement group projects in Computer Vision, Reinforcement Learning, Large Language Models, and Operations Research.</p>
                         </div>
                     </div>
 
                     <div class="entry-item">
-                        <span class="entry-date">Nov 2025</span>
+                        <span class="entry-date">Aug 2024 — Aug 2025</span>
                         <div class="entry-content">
-                            <a href="#" class="entry-title">Why I still prefer plain HTML and CSS</a>
-                            <span class="entry-subtitle">Notes on longevity, speed, and keeping personal sites simple.</span>
+                            <span class="entry-title">Student Researcher</span>
+                            <span class="entry-subtitle">Goethe University, Frankfurt am Main, Germany</span>
+                            <p class="entry-detail">Worked on the KIBA Project and implemented Reinforcement Learning algorithms for multiple environments.</p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Publications Section -->
+            <section id="publications" aria-labelledby="publications-heading">
+                <h2 class="section-heading" id="publications-heading">Publications</h2>
+                <div class="entry-list">
+                    <div class="entry-item">
+                        <span class="entry-date">Aug 2025</span>
+                        <div class="entry-content">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="entry-title">Mitigating the Stability-Plasticity Dilemma in Adaptive Train Scheduling</a>
+                            <span class="entry-subtitle">Achref Jaziri, <strong>Étienne Künzel</strong>, Visvanathan Ramesh</span>
+                            <span class="entry-meta"><a href="#" target="_blank" rel="noopener noreferrer" class="inline-link">[ArXiv]</a></span>
+                        </div>
+                    </div>
+
+                    <div class="entry-item">
+                        <span class="entry-date">Aug 2025</span>
+                        <div class="entry-content">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="entry-title">A Simple Baseline for Stable and Plastic Neural Networks</a>
+                            <span class="entry-subtitle"><strong>Étienne Künzel</strong>, Achref Jaziri, Visvanathan Ramesh</span>
+                            <span class="entry-meta"><a href="#" target="_blank" rel="noopener noreferrer" class="inline-link">[ArXiv]</a></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" aria-labelledby="projects-heading">
+                <h2 class="section-heading" id="projects-heading">Projects</h2>
+                <div class="project-list">
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">Energy Generation Simulation</span>
+                            <span class="entry-date">Apr 2025</span>
+                        </div>
+                        <p class="project-desc">Deconstructed the German electric grid and developed an energy generation simulator using weather forecasts, power plant locations, and time-of-day data.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">Campus Heat Mitigation</span>
+                            <span class="entry-date">Aug 2024</span>
+                        </div>
+                        <p class="project-desc">Interdisciplinary project developing a university-wide plan to reduce campus overheating through green walls and roofs, including on-site work.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">Book Scanner App</span>
+                            <span class="entry-date">Mar 2024</span>
+                        </div>
+                        <p class="project-desc">Built a mobile app capable of robust QR-code scanning using a CNN and created a 3D image-generation pipeline producing diverse book and QR-code datasets.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technologies Section -->
+            <section id="technologies" aria-labelledby="technologies-heading">
+                <h2 class="section-heading" id="technologies-heading">Technologies</h2>
+                <div class="tech-list">
+                    <div class="tech-row">
+                        <span class="tech-label">Programming Languages</span>
+                        <span class="tech-items">Python, PyTorch, JavaScript</span>
+                    </div>
+                    <div class="tech-row">
+                        <span class="tech-label">Technologies</span>
+                        <span class="tech-items">Blender (Modeling, Simulation)</span>
                     </div>
                 </div>
             </section>
         </main>
 
-        <!-- Footer & Social Links -->
+        <!-- Footer & Contact Links -->
         <footer id="contact">
             <ul class="social-links">
-                <li><a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="mailto:hello@example.com">Email</a></li>
+                <li><a href="mailto:etienne_kuenzel@web.de">etienne_kuenzel@web.de</a></li>
+                <li><a href="tel:+4915906160531">+49 1590 6160531</a></li>
+                <li><a href="https://www.linkedin.com/in/etienne-kuenzel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>
-            <p class="copyright">&copy; <span id="year">2026</span> Alex Rivera</p>
+            <p class="copyright">Frankfurt am Main, Germany &middot; &copy; <span id="year">2026</span> Étienne Künzel</p>
         </footer>
     </div>
 
