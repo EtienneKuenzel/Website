@@ -13,18 +13,16 @@
 
     <style>
         /* ==========================================================================
-           CSS Variables & Theme Configuration
-           Easily customize your site's colors, typography, and spacing here.
+           CSS Variables & Theme Configuration (Dark Mode Only)
            ========================================================================== */
         :root {
-            /* Light Theme (Default) */
-            --bg-color: #ffffff;
-            --text-primary: #111111;
-            --text-secondary: #555555;
-            --text-tertiary: #888888;
-            --border-color: #eaeaea;
-            --hover-bg: #f5f5f5;
-            --accent-color: #111111;
+            --bg-color: #0e0e0e;
+            --text-primary: #f2f2f2;
+            --text-secondary: #a3a3a3;
+            --text-tertiary: #6e6e6e;
+            --border-color: #242424;
+            --hover-bg: #1a1a1a;
+            --accent-color: #f2f2f2;
             
             /* Typography & Layout */
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -33,17 +31,6 @@
             --spacing-unit: 1rem;
             --radius: 8px;
             --transition: 0.2s ease;
-        }
-
-        /* Dark Theme Overrides */
-        [data-theme="dark"] {
-            --bg-color: #0e0e0e;
-            --text-primary: #f2f2f2;
-            --text-secondary: #a3a3a3;
-            --text-tertiary: #6e6e6e;
-            --border-color: #242424;
-            --hover-bg: #1a1a1a;
-            --accent-color: #f2f2f2;
         }
 
         /* ==========================================================================
@@ -67,7 +54,6 @@
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            transition: background-color var(--transition), color var(--transition);
         }
 
         /* Main Container */
@@ -90,7 +76,7 @@
         }
 
         /* Focus Styles for Accessibility */
-        a:focus-visible, button:focus-visible {
+        a:focus-visible {
             outline: 2px solid var(--text-primary);
             outline-offset: 4px;
             border-radius: 4px;
@@ -113,12 +99,6 @@
             letter-spacing: -0.01em;
         }
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
         .nav-links {
             display: flex;
             align-items: center;
@@ -136,43 +116,6 @@
             opacity: 1;
         }
 
-        /* Theme Toggle Button */
-        .theme-toggle {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-        }
-
-        .theme-toggle:hover {
-            background-color: var(--hover-bg);
-            color: var(--text-primary);
-        }
-
-        .theme-toggle svg {
-            width: 16px;
-            height: 16px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Toggle icon visibility based on theme */
-        .icon-sun { display: none; }
-        .icon-moon { display: block; }
-
-        [data-theme="dark"] .icon-sun { display: block; }
-        [data-theme="dark"] .icon-moon { display: none; }
-
         /* ==========================================================================
            Sections & Typography
            ========================================================================== */
@@ -187,6 +130,14 @@
         /* Hero Section */
         .hero {
             margin-top: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+        }
+
+        .hero-content {
+            flex: 1;
         }
 
         .hero h1 {
@@ -203,6 +154,17 @@
             max-width: 58ch;
         }
 
+        /* Profile Picture */
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%; /* Change to 12px for a rounded square */
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+            background-color: var(--hover-bg);
+        }
+
         /* Section Headings */
         .section-heading {
             font-size: 0.85rem;
@@ -213,89 +175,8 @@
             margin-bottom: 1.5rem;
         }
 
-        /* About Section */
-        .about-text {
-            color: var(--text-secondary);
-            font-size: 0.98rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .about-text a {
-            color: var(--text-primary);
-            text-decoration: underline;
-            text-decoration-color: var(--border-color);
-            text-underline-offset: 4px;
-        }
-
-        .about-text a:hover {
-            text-decoration-color: var(--text-primary);
-            opacity: 1;
-        }
-
         /* ==========================================================================
-           Selected Projects List
-           ========================================================================== */
-        .project-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .project-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-            padding: 1rem;
-            margin: 0 -1rem;
-            border-radius: var(--radius);
-            transition: background-color var(--transition);
-        }
-
-        .project-item:hover {
-            background-color: var(--hover-bg);
-            opacity: 1;
-        }
-
-        .project-header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .project-title {
-            font-size: 0.98rem;
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        .project-arrow {
-            font-size: 0.85rem;
-            color: var(--text-tertiary);
-            transition: transform var(--transition), color var(--transition);
-        }
-
-        .project-item:hover .project-arrow {
-            transform: translate(2px, -2px);
-            color: var(--text-primary);
-        }
-
-        .project-desc {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-        }
-
-        .project-meta {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--text-tertiary);
-            margin-top: 0.15rem;
-        }
-
-        /* ==========================================================================
-           Experience / Writing List
+           Entries (Education, Experience, Publications)
            ========================================================================== */
         .entry-list {
             display: flex;
@@ -438,6 +319,17 @@
                 gap: 0.9rem;
             }
 
+            .hero {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .profile-pic {
+                width: 110px;
+                height: 110px;
+            }
+
             section {
                 margin-top: 3.5rem;
             }
@@ -450,11 +342,6 @@
             .tech-row {
                 grid-template-columns: 1fr;
                 gap: 0.2rem;
-            }
-
-            .project-item {
-                padding: 0.85rem;
-                margin: 0 -0.85rem;
             }
 
             footer {
@@ -474,36 +361,21 @@
                     <li><a href="#education">Education</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#publications">Publications</a></li>
-                    <li><a href="#projects">Projects</a></li>
                 </ul>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-                    <!-- Moon Icon (Shown in Light Mode) -->
-                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <!-- Sun Icon (Shown in Dark Mode) -->
-                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
             </nav>
         </header>
 
         <main>
             <!-- Hero / Intro Section -->
             <section class="hero" aria-label="Introduction">
-                <h1>Computer Science Researcher &amp; M.Sc. Graduate.</h1>
-                <p>
-                    Goethe University Frankfurt am Main. Focusing on Continual Learning, Reinforcement Learning, and Machine Learning.
-                </p>
+                <div class="hero-content">
+                    <h1>Computer Science Researcher &amp; M.Sc. Graduate.</h1>
+                    <p>
+                        Goethe University Frankfurt am Main. Focusing on Continual Learning, Reinforcement Learning, and Machine Learning.
+                    </p>
+                </div>
+                <!-- Upload your image as "profile.jpg" in the same folder as index.html -->
+                <img src="profile.jpg" alt="Étienne Künzel" class="profile-pic">
             </section>
 
             <!-- Education Section -->
@@ -606,37 +478,12 @@
         </footer>
     </div>
 
-    <!-- Minimal Script for Theme Toggle & Current Year -->
+    <!-- Minimal Script for Current Year -->
     <script>
-        (function () {
-            const toggleBtn = document.getElementById('theme-toggle');
-            const root = document.documentElement;
-            const yearEl = document.getElementById('year');
-
-            // Update copyright year automatically
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
-
-            // Initialize theme from localStorage or system preference
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
-            if (savedTheme) {
-                root.setAttribute('data-theme', savedTheme);
-            } else if (prefersDark) {
-                root.setAttribute('data-theme', 'dark');
-            }
-
-            // Toggle theme on button click
-            toggleBtn.addEventListener('click', function () {
-                const currentTheme = root.getAttribute('data-theme');
-                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                
-                root.setAttribute('data-theme', nextTheme);
-                localStorage.setItem('theme', nextTheme);
-            });
-        })();
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
     </script>
 </body>
 </html>
