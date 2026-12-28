@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera — Software Engineer &amp; Designer</title>
+    <meta name="description" content="Personal website of Alex Rivera, a software engineer building simple, thoughtful tools for the web.">
+    
+    <!-- Optional: Load Inter font from Google Fonts for a crisp modern look, with system font fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS Variables & Theme Configuration
+           Easily customize your site's colors, typography, and spacing here.
+           ========================================================================== */
+        :root {
+            /* Light Theme (Default) */
+            --bg-color: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --text-tertiary: #888888;
+            --border-color: #eaeaea;
+            --hover-bg: #f5f5f5;
+            --accent-color: #111111;
+            
+            /* Typography & Layout */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --max-width: 680px;
+            --spacing-unit: 1rem;
+            --radius: 8px;
+            --transition: 0.2s ease;
+        }
+
+        /* Dark Theme Overrides */
+        [data-theme="dark"] {
+            --bg-color: #0e0e0e;
+            --text-primary: #f2f2f2;
+            --text-secondary: #a3a3a3;
+            --text-tertiary: #6e6e6e;
+            --border-color: #242424;
+            --hover-bg: #1a1a1a;
+            --accent-color: #f2f2f2;
+        }
+
+        /* ==========================================================================
+           Base Styles & Reset
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Links */
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity var(--transition), color var(--transition);
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* Focus Styles for Accessibility */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--text-primary);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           Header & Navigation
+           ========================================================================== */
+        header {
+            padding: 2.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .site-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            opacity: 1;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--hover-bg);
+            color: var(--text-primary);
+        }
+
+        .theme-toggle svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Toggle icon visibility based on theme */
+        .icon-sun { display: none; }
+        .icon-moon { display: block; }
+
+        [data-theme="dark"] .icon-sun { display: block; }
+        [data-theme="dark"] .icon-moon { display: none; }
+
+        /* ==========================================================================
+           Sections & Typography
+           ========================================================================== */
+        main {
+            padding-bottom: 4rem;
+        }
+
+        section {
+            margin-top: 4.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.35rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 58ch;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* About Section */
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .about-text a {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-decoration-color: var(--border-color);
+            text-underline-offset: 4px;
+        }
+
+        .about-text a:hover {
+            text-decoration-color: var(--text-primary);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           Selected Projects List
+           ========================================================================== */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 1rem;
+            margin: 0 -1rem;
+            border-radius: var(--radius);
+            transition: background-color var(--transition);
+        }
+
+        .project-item:hover {
+            background-color: var(--hover-bg);
+            opacity: 1;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .project-title {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .project-arrow {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            transition: transform var(--transition), color var(--transition);
+        }
+
+        .project-item:hover .project-arrow {
+            transform: translate(2px, -2px);
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .project-meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            margin-top: 0.15rem;
+        }
+
+        /* ==========================================================================
+           Experience / Writing List
+           ========================================================================== */
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .entry-item {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 1rem;
+            align-items: baseline;
+        }
+
+        .entry-date {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+        }
+
+        .entry-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .entry-title {
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .entry-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        a.entry-title:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           Footer & Social Links
+           ========================================================================== */
+        footer {
+            margin-top: 5rem;
+            padding: 2.5rem 0 3.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .social-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .social-links a:hover {
+            color: var(--text-primary);
+            opacity: 1;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ==========================================================================
+           Responsive Adjustments
+           ========================================================================== */
+        @media (max-width: 560px) {
+            header {
+                padding: 1.75rem 0;
+            }
+
+            .nav-links {
+                gap: 0.9rem;
+            }
+
+            section {
+                margin-top: 3.5rem;
+            }
+
+            .entry-item {
+                grid-template-columns: 1fr;
+                gap: 0.2rem;
+            }
+
+            .project-item {
+                padding: 0.85rem;
+                margin: 0 -0.85rem;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header & Subtle Navigation -->
+        <header>
+            <a href="#" class="site-title">Alex Rivera</a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#writing">Writing</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <!-- Moon Icon (Shown in Light Mode) -->
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- Sun Icon (Shown in Dark Mode) -->
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero / Intro Section -->
+            <section class="hero" aria-label="Introduction">
+                <h1>I build simple, thoughtful tools for the web.</h1>
+                <p>
+                    Software engineer focused on clean interfaces, fast performance, and open-source software. Currently based in Berlin, working on developer tools.
+                </p>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" aria-labelledby="about-heading">
+                <h2 class="section-heading" id="about-heading">About</h2>
+                <div class="about-text">
+                    <p>
+                        Over the past six years, I’ve worked across the stack—mostly with TypeScript, Go, and modern web standards—helping teams ship reliable products without unnecessary complexity.
+                    </p>
+                    <p>
+                        When I’m not writing code, I enjoy reading about typography, tinkering with small CLI utilities, and exploring trails outside the city. Feel free to browse my <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> or reach out via email.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Selected Projects Section -->
+            <section id="projects" aria-labelledby="projects-heading">
+                <h2 class="section-heading" id="projects-heading">Selected Projects</h2>
+                <div class="project-list">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">Minimal Markdown</span>
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <p class="project-desc">A distraction-free, local-first Markdown editor that runs entirely in the browser.</p>
+                        <span class="project-meta">TypeScript · HTML5 · 2026</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">TinyLog</span>
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <p class="project-desc">Lightweight command-line journaling tool that stores entries as plain text files.</p>
+                        <span class="project-meta">Go · CLI · 2025</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-item">
+                        <div class="project-header">
+                            <span class="project-title">ColorScale</span>
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <p class="project-desc">Generate accessible light and dark mode CSS color palettes from a single hex value.</p>
+                        <span class="project-meta">JavaScript · CSS · 2025</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Writing / Experience Section -->
+            <section id="writing" aria-labelledby="writing-heading">
+                <h2 class="section-heading" id="writing-heading">Experience &amp; Notes</h2>
+                <div class="entry-list">
+                    <div class="entry-item">
+                        <span class="entry-date">2024 — Now</span>
+                        <div class="entry-content">
+                            <span class="entry-title">Senior Software Engineer</span>
+                            <span class="entry-subtitle">Acme Labs · Building web-based developer workflows.</span>
+                        </div>
+                    </div>
+
+                    <div class="entry-item">
+                        <span class="entry-date">2022 — 2024</span>
+                        <div class="entry-content">
+                            <span class="entry-title">Frontend Engineer</span>
+                            <span class="entry-subtitle">Studio North · Design systems and performance optimization.</span>
+                        </div>
+                    </div>
+
+                    <div class="entry-item">
+                        <span class="entry-date">Nov 2025</span>
+                        <div class="entry-content">
+                            <a href="#" class="entry-title">Why I still prefer plain HTML and CSS</a>
+                            <span class="entry-subtitle">Notes on longevity, speed, and keeping personal sites simple.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer & Social Links -->
+        <footer id="contact">
+            <ul class="social-links">
+                <li><a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="mailto:hello@example.com">Email</a></li>
+            </ul>
+            <p class="copyright">&copy; <span id="year">2026</span> Alex Rivera</p>
+        </footer>
+    </div>
+
+    <!-- Minimal Script for Theme Toggle & Current Year -->
+    <script>
+        (function () {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const root = document.documentElement;
+            const yearEl = document.getElementById('year');
+
+            // Update copyright year automatically
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // Initialize theme from localStorage or system preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme) {
+                root.setAttribute('data-theme', savedTheme);
+            } else if (prefersDark) {
+                root.setAttribute('data-theme', 'dark');
+            }
+
+            // Toggle theme on button click
+            toggleBtn.addEventListener('click', function () {
+                const currentTheme = root.getAttribute('data-theme');
+                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                root.setAttribute('data-theme', nextTheme);
+                localStorage.setItem('theme', nextTheme);
+            });
+        })();
+    </script>
+</body>
+</html>
