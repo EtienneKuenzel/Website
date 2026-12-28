@@ -246,6 +246,44 @@
             opacity: 1;
         }
 
+        /* ==========================================================================
+           Paper Hover Preview Popup
+           ========================================================================== */
+        .pub-item {
+            position: relative;
+        }
+
+        .paper-preview {
+            position: absolute;
+            left: calc(100% + 1.5rem);
+            top: 50%;
+            transform: translateY(-50%) translateX(-8px);
+            width: 240px;
+            padding: 6px;
+            background-color: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 50;
+        }
+
+        .paper-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+
+        .pub-item:hover .paper-preview,
+        .pub-item:focus-within .paper-preview {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
         /* Technologies Grid */
         .tech-list {
             display: flex;
@@ -310,6 +348,13 @@
         /* ==========================================================================
            Responsive Adjustments
            ========================================================================== */
+        /* Hide side pop-up on smaller screens where there isn't room on the right */
+        @media (max-width: 1180px) {
+            .paper-preview {
+                display: none;
+            }
+        }
+
         @media (max-width: 560px) {
             header {
                 padding: 1.75rem 0;
@@ -433,21 +478,29 @@
             <section id="publications" aria-labelledby="publications-heading">
                 <h2 class="section-heading" id="publications-heading">Publications</h2>
                 <div class="entry-list">
-                    <div class="entry-item">
+                    <div class="entry-item pub-item">
                         <span class="entry-date">Aug 2025</span>
                         <div class="entry-content">
                             <a href="#" target="_blank" rel="noopener noreferrer" class="entry-title">Mitigating the Stability-Plasticity Dilemma in Adaptive Train Scheduling</a>
                             <span class="entry-subtitle">Achref Jaziri, <strong>Étienne Künzel</strong>, Visvanathan Ramesh</span>
                             <span class="entry-meta"><a href="#" target="_blank" rel="noopener noreferrer" class="inline-link">[ArXiv]</a></span>
                         </div>
+                        <!-- Upload screenshot/export of page 1 as "paper1-preview.png" -->
+                        <div class="paper-preview" aria-hidden="true">
+                            <img src="paper1-preview.png" alt="First page preview of Mitigating the Stability-Plasticity Dilemma in Adaptive Train Scheduling">
+                        </div>
                     </div>
 
-                    <div class="entry-item">
+                    <div class="entry-item pub-item">
                         <span class="entry-date">Aug 2025</span>
                         <div class="entry-content">
                             <a href="#" target="_blank" rel="noopener noreferrer" class="entry-title">A Simple Baseline for Stable and Plastic Neural Networks</a>
                             <span class="entry-subtitle"><strong>Étienne Künzel</strong>, Achref Jaziri, Visvanathan Ramesh</span>
                             <span class="entry-meta"><a href="#" target="_blank" rel="noopener noreferrer" class="inline-link">[ArXiv]</a></span>
+                        </div>
+                        <!-- Upload screenshot/export of page 1 as "paper2-preview.png" -->
+                        <div class="paper-preview" aria-hidden="true">
+                            <img src="paper2-preview.png" alt="First page preview of A Simple Baseline for Stable and Plastic Neural Networks">
                         </div>
                     </div>
                 </div>
